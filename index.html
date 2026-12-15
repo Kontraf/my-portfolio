@@ -153,7 +153,7 @@
             height: 68px;
         }
         .brand { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.04em; text-decoration: none; }
-        .site-nav { display: flex; gap: 22px; }
+        .site-nav { position: relative; display: flex; align-items: center; gap: 22px; }
         .site-nav a {
             font-family: var(--mono);
             font-size: 0.78rem;
@@ -566,37 +566,46 @@
         .c-links a:hover { color: var(--accent); }
 
         /* ---------- Footer ---------- */
-        footer { border-top: 1px solid var(--line); padding: 28px 0 90px; }
+        footer { border-top: 1px solid var(--line); padding: 28px 0 36px; }
         .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
         .foot a { text-decoration: none; }
         .foot a:hover { color: var(--accent); }
 
-        /* ---------- Theme picker ---------- */
-        .themes {
-            position: fixed;
-            right: 16px;
-            bottom: 16px;
-            z-index: 30;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            padding: 7px 11px;
-            border-radius: 999px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-        }
-        .themes span { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
-        .themes button {
-            width: 22px;
-            height: 22px;
+        /* ---------- Theme button in the header ---------- */
+        .theme-btn {
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            margin-left: 4px;
             padding: 0;
+            border: 0;
             border-radius: 50%;
-            border: 2px solid var(--line);
+            background: transparent;
+            color: inherit;
             cursor: pointer;
-            background: linear-gradient(135deg, var(--sw-bg) 50%, var(--sw-ac) 50%);
         }
-        .themes button[aria-pressed="true"] { border-color: var(--text); }
+        .theme-btn svg { width: 22px; height: 22px; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .theme-btn:hover svg { transform: rotate(45deg); }
+        .theme-name {
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            white-space: nowrap;
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+        }
+        .theme-name.show { opacity: 1; transform: none; }
+        /* Colours glide to the new theme */
+        html.theme-anim, html.theme-anim * {
+            transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease !important;
+        }
 
         /* ---------- Scroll reveal ---------- */
         .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -617,7 +626,6 @@
         @media (max-width: 520px) {
             .site-nav { gap: 14px; }
             .hero-meta .label:nth-child(3) { display: none; }
-            .themes span { display: none; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -646,6 +654,10 @@
                 <a href="#about">About</a>
                 <a href="#portfolio">Work</a>
                 <a href="#contact">Contact</a>
+                <span class="theme-name" id="theme-name" aria-live="polite"></span>
+                <button class="theme-btn" id="theme-btn" type="button" aria-label="Change colour theme">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5a9.5 9.5 0 0 1 0 19z" fill="currentColor"/></svg>
+                </button>
             </nav>
         </div>
     </header>
@@ -909,36 +921,43 @@
         </div>
     </footer>
 
-    <div class="themes" role="group" aria-label="Colour theme">
-        <span>Theme</span>
-        <button type="button" data-theme="graphite" style="--sw-bg:#17181c;--sw-ac:#f2b33d" aria-label="Graphite" title="Graphite"></button>
-        <button type="button" data-theme="gray" style="--sw-bg:#1c1d20;--sw-ac:#d7dae0" aria-label="Gray" title="Gray"></button>
-        <button type="button" data-theme="midnight" style="--sw-bg:#0d1220;--sw-ac:#7fb0ff" aria-label="Midnight" title="Midnight"></button>
-        <button type="button" data-theme="forest" style="--sw-bg:#0e1612;--sw-ac:#8fe0a0" aria-label="Forest" title="Forest"></button>
-        <button type="button" data-theme="espresso" style="--sw-bg:#1a1411;--sw-ac:#f0a55a" aria-label="Espresso" title="Espresso"></button>
-        <button type="button" data-theme="plum" style="--sw-bg:#16101e;--sw-ac:#c9a3ff" aria-label="Plum" title="Plum"></button>
-        <button type="button" data-theme="ocean" style="--sw-bg:#0b1519;--sw-ac:#4fd1c5" aria-label="Ocean" title="Ocean"></button>
-    </div>
 
     <script>
-        // Theme picker
+        // Theme button: each click moves to the next colour theme
         (function () {
             var root = document.documentElement, meta = document.getElementById('theme-color');
-            var bgs = { graphite:'#17181c', gray:'#1c1d20', midnight:'#0d1220', forest:'#0e1612', espresso:'#1a1411', plum:'#16101e', ocean:'#0b1519' };
-            function apply(t, announce) {
-                if (!bgs[t]) t = 'graphite';
-                if (t === 'graphite') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
-                if (meta) meta.setAttribute('content', bgs[t]);
-                document.querySelectorAll('.themes button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.theme === t)); });
-                if (announce) document.dispatchEvent(new Event('themechange'));
+            var themes = [
+                ['graphite', 'Graphite', '#17181c'], ['midnight', 'Midnight', '#0d1220'], ['forest', 'Forest', '#0e1612'],
+                ['espresso', 'Espresso', '#1a1411'], ['plum', 'Plum', '#16101e'], ['ocean', 'Ocean', '#0b1519'], ['gray', 'Gray', '#1c1d20']
+            ];
+            var btn = document.getElementById('theme-btn'), nameEl = document.getElementById('theme-name');
+            var cur = 0, hideT, animT;
+            function apply(i, announce) {
+                cur = (i + themes.length) % themes.length;
+                var t = themes[cur];
+                if (announce && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    root.classList.add('theme-anim');
+                    clearTimeout(animT);
+                    animT = setTimeout(function () { root.classList.remove('theme-anim'); }, 600);
+                }
+                if (t[0] === 'graphite') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t[0]);
+                if (meta) meta.setAttribute('content', t[2]);
+                if (btn) btn.setAttribute('aria-label', 'Colour theme: ' + t[1] + '. Click for the next one');
+                if (btn) btn.title = t[1];
+                if (announce) {
+                    nameEl.textContent = t[1];
+                    nameEl.classList.add('show');
+                    clearTimeout(hideT);
+                    hideT = setTimeout(function () { nameEl.classList.remove('show'); }, 1400);
+                    document.dispatchEvent(new Event('themechange'));
+                }
             }
-            var saved = 'graphite';
             try { localStorage.removeItem('theme'); } catch (e) {}
-            var q = /[?&]theme=([a-z]+)/.exec(location.search); if (q) saved = q[1];
-            apply(saved, false);
-            document.querySelectorAll('.themes button').forEach(function (b) {
-                b.addEventListener('click', function () { apply(b.dataset.theme, true); });
-            });
+            var q = /[?&]theme=([a-z]+)/.exec(location.search);
+            var start = 0;
+            if (q) themes.forEach(function (t, i) { if (t[0] === q[1]) start = i; });
+            apply(start, false);
+            if (btn) btn.addEventListener('click', function () { apply(cur + 1, true); });
         })();
     </script>
 
