@@ -13,6 +13,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+    <script>
+        // Play the logo intro once per visit, and never with reduced motion
+        try {
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('introSeen')) {
+                document.documentElement.classList.add('intro-on');
+                sessionStorage.setItem('introSeen', '1');
+            }
+        } catch (e) {}
+    </script>
     <style>
         :root {
             --bg: #17181c;
@@ -136,22 +145,77 @@
         }
         .btn.ghost:hover { border-color: var(--accent); background: transparent; }
 
+        /* ---------- Intro: letters lock in, a bar fills, the curtain lifts ---------- */
+        .intro { display: none; }
+        html.intro-on .intro {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            align-content: center;
+            gap: 22px;
+            background: var(--bg);
+            animation: introOut 0.85s cubic-bezier(0.76, 0, 0.24, 1) 1.45s forwards;
+        }
+        .intro-word {
+            display: flex;
+            overflow: hidden;
+            padding: 0 0.04em 0.08em;
+            font-weight: 800;
+            font-size: clamp(4.2rem, 20vw, 12rem);
+            line-height: 1;
+            letter-spacing: -0.05em;
+            animation: introWord 0.5s cubic-bezier(0.5, 0, 0.75, 0) 1.2s forwards;
+        }
+        .intro-word span {
+            display: inline-block;
+            transform: translateY(110%) rotate(8deg);
+            animation: letterIn 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            animation-delay: calc(0.1s + var(--i) * 0.065s);
+        }
+        .intro-word .o { color: var(--accent); }
+        .intro-bar { width: min(260px, 50vw); height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; animation: introWord 0.4s ease 1.2s forwards; }
+        .intro-bar::after { content: ""; display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; animation: barFill 0.9s cubic-bezier(0.6, 0, 0.3, 1) 0.25s forwards; }
+        @keyframes letterIn { to { transform: none; } }
+        @keyframes barFill { to { transform: scaleX(1); } }
+        @keyframes introWord { to { transform: translateY(-40%); opacity: 0; } }
+        @keyframes introOut { to { transform: translateY(-100%); visibility: hidden; } }
+        @keyframes heroIn { from { opacity: 0; transform: translateY(0.5em); } to { opacity: 1; transform: none; } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+        html.intro-on .hero h1 .ln { animation: heroIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(1.65s + var(--i) * 0.09s); }
+        html.intro-on .hero .sub,
+        html.intro-on .hero-actions,
+        html.intro-on .cards { animation: fadeUp 0.8s ease both 2s; }
+        html.intro-on .hero-actions { animation-delay: 2.1s; }
+        html.intro-on .cards { animation-delay: 2.2s; }
+
         /* ---------- Hero ---------- */
-        .hero {
+        /* The stage shrinks into a rounded panel as you start to scroll (--p goes 0 to 1) */
+        .hero-stage {
+            --p: 0;
             position: relative;
             isolation: isolate;
+            overflow: hidden;
+            transform-origin: 50% 0;
+            transform: scale(calc(1 - 0.07 * var(--p)));
+            border-radius: calc(44px * var(--p));
+            background: color-mix(in srgb, var(--surface) calc(var(--p) * 100%), var(--bg));
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) calc(var(--p) * 100%), transparent);
+        }
+        .hero {
             padding: 64px var(--gutter) 40px;
             text-align: center;
         }
+        .hero h1 .ln { display: block; }
 
         /* Dot matrix behind the hero: reveals from the centre, lights up near the cursor */
         .dots {
             position: absolute;
             top: 0;
-            left: 50%;
-            width: 100vw;
+            left: 0;
+            width: 100%;
             height: 100%;
-            transform: translateX(-50%);
             z-index: -1;
             pointer-events: none;
             -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 38%, #000 50%, transparent 100%);
@@ -387,6 +451,66 @@
         .card, .pcard, .project { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10); }
         .card { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 18px 40px rgba(0, 0, 0, 0.35); }
 
+        /* ---------- Cylinder carousel (desktop only, built by JS) ---------- */
+        .work.cyl {
+            display: block;
+            position: relative;
+            height: 500px;
+            perspective: 2200px;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+        }
+        .work.cyl.dragging { cursor: grabbing; }
+        .work.cyl .ring {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 400px;
+            height: 450px;
+            margin-left: -200px;
+            transform-style: preserve-3d;
+        }
+        .work.cyl .project {
+            position: absolute;
+            inset: 0;
+            min-height: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .work.cyl .project::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: #000;
+            opacity: var(--shade, 0);
+            pointer-events: none;
+        }
+        .cyl-nav { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 8px; }
+        .cyl-nav button {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1.5px solid var(--line);
+            background: transparent;
+            color: var(--text);
+            font: 800 1.2rem var(--sans);
+            cursor: pointer;
+            transition: border-color 0.15s;
+        }
+        .cyl-nav button:hover { border-color: var(--accent); }
+        .cyl-nav span { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+
+        /* ---------- Contact headline made of particles ---------- */
+        .cta-box { position: relative; isolation: isolate; }
+        .cta-box > * { position: relative; z-index: 1; }
+        .cta-box > canvas.fx { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+        .cta-box.particles h2 { color: transparent; }
+
         /* ---------- Theme picker ---------- */
         .themes {
             position: fixed;
@@ -519,15 +643,21 @@
         </div>
     </header>
 
+    <div class="intro" aria-hidden="true">
+        <div class="intro-word"><span style="--i:0">k</span><span class="o" style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">r</span><span style="--i:5">a</span></div>
+        <div class="intro-bar"></div>
+    </div>
+
     <main id="top">
 
         <!-- Hero -->
+        <div class="hero-stage" id="hero-stage">
+        <canvas class="dots" id="dots" aria-hidden="true"></canvas>
         <div class="wrap hero">
-            <canvas class="dots" id="dots" aria-hidden="true"></canvas>
             <h1>
-                Building
-                <span class="rotator" aria-live="off"><span class="word" id="word">web apps</span></span>
-                one commit at a time
+                <span class="ln" style="--i:0">Building</span>
+                <span class="rotator ln" style="--i:1" aria-live="off"><span class="word" id="word">web apps</span></span>
+                <span class="ln" style="--i:2">one commit at a time</span>
             </h1>
             <p class="sub">I'm an electrical and computer engineering student in Patras. I build web apps and trading tools, built the frontend of a wellbeing site for men in midlife, and play water polo.</p>
             <div class="hero-actions">
@@ -541,6 +671,7 @@
                 <a class="card" style="--c: #34d399" href="gridbot.html"><b>Grid Trading Bot</b><small>Live on Binance · see how it works</small></a>
                 <a class="card" style="--c: #962f33; --fg: #f8f4ea" href="https://airrion.gr" target="_blank" rel="noopener"><span><img class="logo" src="assets/airrion-logo.svg" alt="Airrion logo"><b>Airrion</b></span><small>Student wind turbine team</small></a>
             </div>
+        </div>
         </div>
 
         <!-- Tools marquee -->
@@ -865,7 +996,7 @@
             var ctx = cv.getContext('2d');
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var GAP = 22, R = 1.4, REACH = 170;
-            var w, h, dpr, dots = [], start = performance.now(), running = false, frame = 0;
+            var w, h, dpr, dots = [], start = performance.now() + (document.documentElement.classList.contains('intro-on') ? 1700 : 0), running = false, frame = 0;
             var mouse = { x: -9999, y: -9999 }, acc = [242, 179, 61], txt = [244, 243, 239];
 
             function hex(v, fb) {
@@ -933,6 +1064,223 @@
             document.querySelectorAll('.themes button').forEach(function (b) {
                 b.addEventListener('click', function () { frame = 0; });
             });
+        })();
+    </script>
+
+    <script>
+        (function () {
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var root = document.documentElement;
+
+            // Drop the intro overlay once it has played
+            var intro = document.querySelector('.intro');
+            if (intro) setTimeout(function () { intro.remove(); root.classList.remove('intro-on'); }, 2900);
+
+            if (reduce) return;
+
+            // ---------- Shrinking hero ----------
+            var stage = document.getElementById('hero-stage');
+            if (stage) {
+                var ticking = false;
+                var update = function () {
+                    ticking = false;
+                    var p = Math.min(1, Math.max(0, window.scrollY / (stage.offsetHeight * 0.65)));
+                    stage.style.setProperty('--p', p.toFixed(3));
+                };
+                window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+                update();
+            }
+
+            // ---------- Cylinder carousel for the projects ----------
+            var work = document.querySelector('#portfolio .work');
+            var mq = window.matchMedia('(min-width: 900px) and (pointer: fine)');
+            if (work) {
+                var originals = Array.prototype.slice.call(work.children);
+                var cyl = null;
+                var enable = function () {
+                    var items = originals.concat(originals.map(function (n) {
+                        var c = n.cloneNode(true);
+                        c.setAttribute('aria-hidden', 'true');
+                        c.setAttribute('tabindex', '-1');
+                        return c;
+                    }));
+                    var N = items.length, STEP = 360 / N, W = 400;
+                    var R = Math.round((W / 2 + 16) / Math.tan(Math.PI / N));
+                    var ring = document.createElement('div');
+                    ring.className = 'ring';
+                    items.forEach(function (n) { n.setAttribute('draggable', 'false'); ring.appendChild(n); });
+                    work.appendChild(ring);
+                    work.classList.add('cyl');
+
+                    var nav = document.createElement('div');
+                    nav.className = 'cyl-nav';
+                    nav.innerHTML = '<button type="button" aria-label="Previous project">&larr;</button><span>Drag or scroll to spin</span><button type="button" aria-label="Next project">&rarr;</button>';
+                    work.after(nav);
+
+                    var drag = 0, vel = 0, cur = 0, down = false, moved = false, lastX = 0, running = true;
+                    var scrollRot = function () {
+                        var r = work.getBoundingClientRect();
+                        var prog = (innerHeight - r.top) / (innerHeight + r.height);
+                        return -Math.min(1, Math.max(0, prog)) * STEP * 4;
+                    };
+                    var tick = function () {
+                        if (!running) return;
+                        if (!down) { drag += vel; vel *= 0.93; }
+                        var target = scrollRot() + drag;
+                        cur += (target - cur) * 0.12;
+                        ring.style.transform = 'translateZ(' + -R + 'px) rotateY(' + cur.toFixed(2) + 'deg)';
+                        for (var i = 0; i < N; i++) {
+                            var a = (i * STEP + cur) * Math.PI / 180;
+                            items[i].style.transform = 'rotateY(' + (i * STEP) + 'deg) translateZ(' + R + 'px)';
+                            items[i].style.setProperty('--shade', ((1 - Math.max(0, Math.cos(a))) * 0.55).toFixed(3));
+                        }
+                        requestAnimationFrame(tick);
+                    };
+                    var onDown = function (e) { down = true; moved = false; lastX = e.clientX; vel = 0; work.classList.add('dragging'); };
+                    var onMove = function (e) {
+                        if (!down) return;
+                        var dx = e.clientX - lastX;
+                        lastX = e.clientX;
+                        if (Math.abs(dx) > 0) moved = moved || Math.abs(dx) > 3;
+                        drag += dx * 0.18;
+                        vel = dx * 0.18;
+                    };
+                    var onUp = function () { down = false; work.classList.remove('dragging'); };
+                    var onClick = function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } };
+                    var onFocus = function (e) {
+                        var i = items.indexOf(e.target.closest('.project'));
+                        if (i < 0) return;
+                        var want = -i * STEP - scrollRot();
+                        drag = want + Math.round((drag - want) / 360) * 360;
+                        vel = 0;
+                    };
+                    var btns = nav.querySelectorAll('button');
+                    btns[0].addEventListener('click', function () { drag += STEP; vel = 0; });
+                    btns[1].addEventListener('click', function () { drag -= STEP; vel = 0; });
+                    work.addEventListener('pointerdown', onDown);
+                    window.addEventListener('pointermove', onMove);
+                    window.addEventListener('pointerup', onUp);
+                    work.addEventListener('click', onClick, true);
+                    work.addEventListener('dragstart', function (e) { e.preventDefault(); });
+                    work.addEventListener('focusin', onFocus);
+                    requestAnimationFrame(tick);
+
+                    cyl = function () {
+                        running = false;
+                        window.removeEventListener('pointermove', onMove);
+                        window.removeEventListener('pointerup', onUp);
+                        work.removeEventListener('pointerdown', onDown);
+                        work.removeEventListener('click', onClick, true);
+                        work.removeEventListener('focusin', onFocus);
+                        originals.forEach(function (n) {
+                            n.style.transform = '';
+                            n.style.removeProperty('--shade');
+                            n.removeAttribute('draggable');
+                            work.appendChild(n);
+                        });
+                        ring.remove();
+                        nav.remove();
+                        work.classList.remove('cyl', 'dragging');
+                    };
+                };
+                var sync = function () {
+                    if (mq.matches && !cyl) enable();
+                    else if (!mq.matches && cyl) { cyl(); cyl = null; }
+                };
+                if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+                sync();
+            }
+
+            // ---------- Contact headline made of particles ----------
+            var box = document.querySelector('.cta-box');
+            var h2 = box && box.querySelector('h2');
+            if (box && h2 && document.fonts) {
+                h2.innerHTML = h2.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
+                var cv = document.createElement('canvas');
+                cv.className = 'fx';
+                cv.setAttribute('aria-hidden', 'true');
+                box.insertBefore(cv, box.firstChild);
+                var ctx = cv.getContext('2d');
+                var n = 0, hx, hy, x, y, vx, vy, bw, bh, color = '#15161a', visible = false, running = false;
+                var mouse = { x: -9999, y: -9999 };
+                var build = function () {
+                    var br = box.getBoundingClientRect();
+                    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    bw = br.width; bh = br.height;
+                    cv.width = Math.round(bw * dpr); cv.height = Math.round(bh * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    var cs = getComputedStyle(h2);
+                    color = getComputedStyle(box).color;
+                    var off = document.createElement('canvas');
+                    off.width = Math.ceil(bw); off.height = Math.ceil(bh);
+                    var o = off.getContext('2d');
+                    o.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+                    o.textAlign = 'center';
+                    o.fillStyle = '#000';
+                    var asc = o.measureText('Hg').fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.8;
+                    if ('letterSpacing' in o) o.letterSpacing = cs.letterSpacing;
+                    h2.querySelectorAll('.w').forEach(function (s) {
+                        var r = s.getBoundingClientRect();
+                        o.fillText(s.textContent, r.left - br.left + r.width / 2, r.top - br.top + asc);
+                    });
+                    var data = o.getImageData(0, 0, off.width, off.height).data;
+                    var step = bw < 600 ? 2 : 3, pts = [];
+                    for (var py = 0; py < off.height; py += step)
+                        for (var px = 0; px < off.width; px += step)
+                            if (data[(py * off.width + px) * 4 + 3] > 128) pts.push(px, py);
+                    var first = n === 0;
+                    n = pts.length / 2;
+                    hx = new Float32Array(n); hy = new Float32Array(n);
+                    var ox = x, oy = y;
+                    x = new Float32Array(n); y = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
+                    for (var i = 0; i < n; i++) {
+                        hx[i] = pts[i * 2]; hy[i] = pts[i * 2 + 1];
+                        if (first || !ox) {
+                            // Start scattered; they fly into place when the box scrolls into view
+                            var a = Math.random() * 6.2832, d = 120 + Math.random() * bw * 0.6;
+                            x[i] = bw / 2 + Math.cos(a) * d; y[i] = bh / 2 + Math.sin(a) * d;
+                        } else { x[i] = hx[i]; y[i] = hy[i]; }
+                    }
+                    box.classList.add('particles');
+                    if (!running) draw();
+                };
+                var draw = function () {
+                    running = visible;
+                    var size = bw < 600 ? 1.6 : 2.2, R = bw < 600 ? 60 : 90, R2 = R * R;
+                    ctx.clearRect(0, 0, bw, bh);
+                    ctx.fillStyle = color;
+                    for (var i = 0; i < n; i++) {
+                        if (visible) {
+                            var dx = x[i] - mouse.x, dy = y[i] - mouse.y, d2 = dx * dx + dy * dy;
+                            if (d2 < R2) {
+                                var d = Math.sqrt(d2) || 1, f = (1 - d / R) * 6;
+                                vx[i] += dx / d * f; vy[i] += dy / d * f;
+                            }
+                            vx[i] = (vx[i] + (hx[i] - x[i]) * 0.045) * 0.84;
+                            vy[i] = (vy[i] + (hy[i] - y[i]) * 0.045) * 0.84;
+                            x[i] += vx[i]; y[i] += vy[i];
+                        }
+                        ctx.fillRect(x[i], y[i], size, size);
+                    }
+                    if (running) requestAnimationFrame(draw);
+                };
+                var setPointer = function (e) {
+                    var r = box.getBoundingClientRect();
+                    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+                };
+                window.addEventListener('pointermove', setPointer, { passive: true });
+                window.addEventListener('pointerdown', setPointer, { passive: true });
+                box.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
+                document.fonts.ready.then(function () {
+                    build();
+                    new IntersectionObserver(function (en) {
+                        visible = en[0].isIntersecting;
+                        if (visible && !running) draw();
+                    }, { threshold: 0.25 }).observe(box);
+                    var rt;
+                    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
+                });
+            }
         })();
     </script>
 
