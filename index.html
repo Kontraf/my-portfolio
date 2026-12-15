@@ -649,7 +649,7 @@
 
     <header class="site-header">
         <div class="wrap">
-            <a class="brand" href="#top" aria-label="Kontra, home">kontra</a>
+            <a class="brand" href="#top" aria-label="Kontra, home">k<span class="o" id="brand-o">o</span>ntra</a>
             <nav class="site-nav" aria-label="Main">
                 <a href="#about">About</a>
                 <a href="#portfolio">Work</a>
@@ -932,6 +932,20 @@
             ];
             var btn = document.getElementById('theme-btn'), nameEl = document.getElementById('theme-name');
             var cur = 0, hideT, animT;
+            // The header uses mix-blend-mode: difference, so to show the accent on the page
+            // background the "o" has to be painted as accent + background.
+            function tintBrand() {
+                var o = document.getElementById('brand-o');
+                if (!o) return;
+                var cs = getComputedStyle(root);
+                var hex = function (v) {
+                    v = (v || '').trim().replace('#', '');
+                    if (v.length === 3) v = v.replace(/./g, '$&$&');
+                    return [0, 2, 4].map(function (i) { return parseInt(v.substr(i, 2), 16) || 0; });
+                };
+                var a = hex(cs.getPropertyValue('--accent')), b = hex(cs.getPropertyValue('--bg'));
+                o.style.color = 'rgb(' + a.map(function (c, i) { return Math.min(255, c + b[i]); }).join(',') + ')';
+            }
             function apply(i, announce) {
                 cur = (i + themes.length) % themes.length;
                 var t = themes[cur];
@@ -942,6 +956,7 @@
                 }
                 if (t[0] === 'graphite') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t[0]);
                 if (meta) meta.setAttribute('content', t[2]);
+                tintBrand();
                 if (btn) btn.setAttribute('aria-label', 'Colour theme: ' + t[1] + '. Click for the next one');
                 if (btn) btn.title = t[1];
                 if (announce) {
