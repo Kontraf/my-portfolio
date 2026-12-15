@@ -154,8 +154,8 @@
             transform: translateX(-50%);
             z-index: -1;
             pointer-events: none;
-            -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 38%, #000 35%, transparent 100%);
-            mask-image: radial-gradient(ellipse 75% 85% at 50% 38%, #000 35%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 38%, #000 50%, transparent 100%);
+            mask-image: radial-gradient(ellipse 75% 85% at 50% 38%, #000 50%, transparent 100%);
         }
         .hero h1 {
             margin: 0 auto;
@@ -864,7 +864,7 @@
             if (!cv || !cv.getContext) return;
             var ctx = cv.getContext('2d');
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var GAP = 22, R = 1.1, REACH = 150;
+            var GAP = 22, R = 1.4, REACH = 170;
             var w, h, dpr, dots = [], start = performance.now(), running = false, frame = 0;
             var mouse = { x: -9999, y: -9999 }, acc = [242, 179, 61], txt = [244, 243, 239];
 
@@ -907,7 +907,7 @@
                     var c0 = Math.round(txt[0] + (acc[0] - txt[0]) * k),
                         c1 = Math.round(txt[1] + (acc[1] - txt[1]) * k),
                         c2 = Math.round(txt[2] + (acc[2] - txt[2]) * k);
-                    ctx.fillStyle = 'rgba(' + c0 + ',' + c1 + ',' + c2 + ',' + (0.16 + 0.74 * k) * show + ')';
+                    ctx.fillStyle = 'rgba(' + c0 + ',' + c1 + ',' + c2 + ',' + (0.3 + 0.65 * k) * show + ')';
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, (R + 2.2 * k) * (0.4 + 0.6 * show), 0, 6.2832);
                     ctx.fill();
