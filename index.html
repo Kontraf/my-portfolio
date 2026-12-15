@@ -257,7 +257,8 @@
         .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
         /* Text drawn as particles (canvas added by JS) */
-        [data-particles] { position: relative; }
+        /* Purely visual: never let the oversized glyph boxes catch clicks meant for links nearby */
+        [data-particles] { position: relative; pointer-events: none; }
         [data-particles].particles .w { color: transparent; }
         .pfx { position: absolute; left: -80px; top: -80px; width: calc(100% + 160px); height: calc(100% + 160px); pointer-events: none; }
 
