@@ -138,8 +138,24 @@
 
         /* ---------- Hero ---------- */
         .hero {
+            position: relative;
+            isolation: isolate;
             padding: 64px var(--gutter) 40px;
             text-align: center;
+        }
+
+        /* Dot matrix behind the hero: reveals from the centre, lights up near the cursor */
+        .dots {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 100vw;
+            height: 100%;
+            transform: translateX(-50%);
+            z-index: -1;
+            pointer-events: none;
+            -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 38%, #000 35%, transparent 100%);
+            mask-image: radial-gradient(ellipse 75% 85% at 50% 38%, #000 35%, transparent 100%);
         }
         .hero h1 {
             margin: 0 auto;
@@ -507,6 +523,7 @@
 
         <!-- Hero -->
         <div class="wrap hero">
+            <canvas class="dots" id="dots" aria-hidden="true"></canvas>
             <h1>
                 Building
                 <span class="rotator" aria-live="off"><span class="word" id="word">web apps</span></span>
@@ -837,6 +854,85 @@
             } else {
                 items.forEach(function (n) { n.classList.add('in'); });
             }
+        })();
+    </script>
+
+    <script>
+        // Dot matrix reveal
+        (function () {
+            var cv = document.getElementById('dots');
+            if (!cv || !cv.getContext) return;
+            var ctx = cv.getContext('2d');
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var GAP = 22, R = 1.1, REACH = 150;
+            var w, h, dpr, dots = [], start = performance.now(), running = false, frame = 0;
+            var mouse = { x: -9999, y: -9999 }, acc = [242, 179, 61], txt = [244, 243, 239];
+
+            function hex(v, fb) {
+                v = (v || '').trim().replace('#', '');
+                if (v.length === 3) v = v.replace(/./g, '$&$&');
+                if (!/^[0-9a-f]{6}$/i.test(v)) return fb;
+                return [0, 2, 4].map(function (i) { return parseInt(v.substr(i, 2), 16); });
+            }
+            function readColors() {
+                var cs = getComputedStyle(document.documentElement);
+                acc = hex(cs.getPropertyValue('--accent'), acc);
+                txt = hex(cs.getPropertyValue('--text'), txt);
+            }
+            function size() {
+                var r = cv.getBoundingClientRect();
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = r.width; h = r.height;
+                cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                dots = [];
+                var cx = w / 2, cy = h * 0.38, ox = (w % GAP) / 2, oy = (h % GAP) / 2;
+                for (var y = oy; y < h; y += GAP)
+                    for (var x = ox; x < w; x += GAP)
+                        dots.push({ x: x, y: y, d: Math.hypot(x - cx, y - cy), v: 0 });
+            }
+            function draw(now) {
+                var t = (now - start) / 1000;
+                if (frame++ % 30 === 0) readColors();
+                ctx.clearRect(0, 0, w, h);
+                for (var i = 0; i < dots.length; i++) {
+                    var p = dots[i];
+                    // Intro: a ring expands from the centre and switches the dots on
+                    var show = reduce ? 1 : Math.min(1, Math.max(0, (t * 700 - p.d) / 120));
+                    if (show <= 0) continue;
+                    var ring = reduce ? 0 : Math.max(0, 1 - Math.abs(t * 700 - p.d) / 60);
+                    var m = Math.max(0, 1 - Math.hypot(p.x - mouse.x, p.y - mouse.y) / REACH);
+                    p.v += (m * m - p.v) * 0.15;
+                    var k = Math.max(p.v, ring * 0.8);
+                    var c0 = Math.round(txt[0] + (acc[0] - txt[0]) * k),
+                        c1 = Math.round(txt[1] + (acc[1] - txt[1]) * k),
+                        c2 = Math.round(txt[2] + (acc[2] - txt[2]) * k);
+                    ctx.fillStyle = 'rgba(' + c0 + ',' + c1 + ',' + c2 + ',' + (0.16 + 0.74 * k) * show + ')';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, (R + 2.2 * k) * (0.4 + 0.6 * show), 0, 6.2832);
+                    ctx.fill();
+                }
+                if (running) requestAnimationFrame(draw);
+            }
+            function setPointer(e) {
+                var r = cv.getBoundingClientRect();
+                mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+            }
+            readColors(); size();
+            window.addEventListener('resize', function () { size(); if (!running) draw(performance.now()); });
+            if (reduce) { draw(performance.now()); return; }
+            window.addEventListener('pointermove', setPointer, { passive: true });
+            window.addEventListener('pointerdown', setPointer, { passive: true });
+            document.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
+            // Only animate while the hero is on screen
+            new IntersectionObserver(function (en) {
+                var vis = en[0].isIntersecting;
+                if (vis && !running) { running = true; requestAnimationFrame(draw); }
+                else if (!vis) running = false;
+            }).observe(cv);
+            document.querySelectorAll('.themes button').forEach(function (b) {
+                b.addEventListener('click', function () { frame = 0; });
+            });
         })();
     </script>
 
