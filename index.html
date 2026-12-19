@@ -714,6 +714,56 @@
             #contact { padding-top: 110px; }
         }
         .swipe-hint { margin: 0; padding: 0 var(--gutter); }
+        .mbr, .pdots { display: none; }
+
+        /* ---------- Phone-only layout ---------- */
+        @media (max-width: 759px) {
+            /* Hero: the name breaks into kon / tra and fills the screen */
+            .mbr { display: block; }
+            .giant {
+                margin: 0;
+                font-size: 60vw;
+                line-height: 0.76;
+                letter-spacing: -0.065em;
+                text-align: left;
+                white-space: normal;
+            }
+            .hero { gap: 22px; }
+
+            /* Featured work: swipeable cards instead of full-screen panels */
+            .panels {
+                display: flex;
+                gap: 12px;
+                margin-top: 40px;
+                padding: 0 var(--gutter) 6px;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                scroll-padding: 0 var(--gutter);
+                scrollbar-width: none;
+            }
+            .panels::-webkit-scrollbar { display: none; }
+            .pwrap, .pwrap:last-child { flex: none; width: 86vw; height: auto; scroll-snap-align: start; }
+            .panel {
+                position: relative;
+                height: auto;
+                min-height: min(72svh, 600px);
+                display: flex;
+                border-radius: 28px;
+                clip-path: none;
+            }
+            .pin { width: 100%; padding: 22px 22px 24px; opacity: 1; transform: none; }
+            .pin h3 { font-size: clamp(2.6rem, 13vw, 3.6rem); line-height: 0.9; }
+            .pin .logo { height: 58px; margin-bottom: 0; }
+            .pin p { font-size: 1rem; }
+            .pbtn { padding: 13px 22px; }
+            .pdots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+            .pdots span { width: 7px; height: 7px; border-radius: 4px; background: var(--line); transition: width 0.3s, background 0.3s; }
+            .pdots span.on { width: 22px; background: var(--accent); }
+
+            /* Contact: words rise one by one instead of particles */
+            .cta-title.words .w { display: inline-block; opacity: 0; transform: translateY(0.5em); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i) * 0.09s); }
+            .cta-title.words.in .w { opacity: 1; transform: none; }
+        }
         .tiles.cyl ~ .swipe-hint { display: none; }
         @media (max-width: 520px) {
             .hero-meta .label:nth-child(3) { display: none; }
@@ -769,7 +819,7 @@
                 </p>
                 <h1 class="giant" data-particles data-step="4" data-delay="1700">
                     <span class="sr">George Contrafouris</span>
-                    <span aria-hidden="true"><span class="w">k</span><span class="w o">o</span><span class="w">n</span><span class="w">t</span><span class="w">r</span><span class="w">a</span></span>
+                    <span aria-hidden="true"><span class="w">k</span><span class="w o">o</span><span class="w">n</span><br class="mbr"><span class="w">t</span><span class="w">r</span><span class="w">a</span></span>
                 </h1>
                 <div class="hero-foot">
                     <div class="hero-actions">
@@ -840,7 +890,7 @@
                 <p class="label"><b>(03)</b> Selected work</p>
                 <h2>Featured work.</h2>
             </div>
-            <div class="panels">
+            <div class="panels" id="panels">
                 <article class="pwrap" style="--c: #962f33; --fg: #f8f4ea">
                     <div class="panel"><div class="pin">
                         <div class="ptop"><span>01 / 05</span><span>Student team</span></div>
@@ -907,6 +957,7 @@
                     </div></div>
                 </article>
             </div>
+            <div class="pdots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
         </section>
 
         <!-- Playground -->
@@ -993,7 +1044,7 @@
             <canvas class="stars" aria-hidden="true"></canvas>
             <div class="wrap">
                 <p class="label"><b>(06)</b> Contact</p>
-                <h2 class="cta-title" data-particles data-step="3"><span class="w">Let's</span> <span class="w">build</span> <span class="w">something</span> <span class="w acc">together.</span></h2>
+                <h2 class="cta-title" data-particles data-step="3" data-phone="words"><span class="w">Let's</span> <span class="w">build</span> <span class="w">something</span> <span class="w acc">together.</span></h2>
                 <p class="cta-text">I'm in Patras, Greece, and open to engineering and web projects anywhere. Email is the quickest way to reach me.</p>
                 <a class="mail" href="mailto:georgecontrafouris@gmail.com">georgecontrafouris@gmail.com</a>
                 <div class="c-links">
@@ -1140,6 +1191,19 @@
                 }
             }
 
+            // ---------- Featured work on phones: dots follow the swipe ----------
+            var phone = window.matchMedia('(max-width: 759px)');
+            var panelsEl = document.getElementById('panels');
+            var dots = Array.prototype.slice.call(document.querySelectorAll('.pdots span'));
+            if (panelsEl && dots.length) {
+                panelsEl.addEventListener('scroll', function () {
+                    var first = panelsEl.firstElementChild;
+                    var w = first ? first.offsetWidth + 12 : 1;
+                    var i = Math.round(panelsEl.scrollLeft / w);
+                    dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+                }, { passive: true });
+            }
+
             // ---------- Count-up numbers ----------
             document.querySelectorAll('[data-count]').forEach(function (el) {
                 if (reduce || !('IntersectionObserver' in window)) return;
@@ -1190,7 +1254,7 @@
                 }
 
                 // Featured work: grow each panel from a small frame
-                pwraps.forEach(function (w) {
+                if (!phone.matches) pwraps.forEach(function (w) {
                     var r = w.getBoundingClientRect();
                     if (r.bottom < -vh || r.top > vh * 1.2) return;
                     var e = clamp((vh - r.top) / (vh * 1.25), 0, 1);
@@ -1229,6 +1293,16 @@
 
             // ---------- Text made of particles (hero name, contact headline) ----------
             function particles(el) {
+                // On phones some headings rise word by word instead
+                if (el.dataset.phone === 'words' && phone.matches) {
+                    el.querySelectorAll('.w').forEach(function (w, i) { w.style.setProperty('--i', i); });
+                    el.classList.add('words');
+                    var wo = new IntersectionObserver(function (en) {
+                        if (en[0].isIntersecting) { el.classList.add('in'); wo.disconnect(); }
+                    }, { threshold: 0.4 });
+                    wo.observe(el);
+                    return;
+                }
                 var PAD = 80;
                 var cv = document.createElement('canvas');
                 cv.className = 'pfx';
