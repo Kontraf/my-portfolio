@@ -11,6 +11,12 @@
     <meta property="og:description" content="Web apps, trading tools and a wellbeing platform, built by an ECE student in Patras.">
     <meta property="og:url" content="https://kontraf.github.io/my-portfolio/">
     <meta name="author" content="George Contrafouris">
+    <meta property="og:image" content="https://kontraf.github.io/my-portfolio/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="kontra – George Contrafouris, portfolio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://kontraf.github.io/my-portfolio/assets/og-image.png">
     <link rel="canonical" href="https://kontraf.github.io/my-portfolio/">
     <link rel="alternate" type="text/plain" href="llms.txt" title="About George Contrafouris, for AI assistants">
     <script type="application/ld+json">
@@ -116,6 +122,7 @@
 
         body {
             margin: 0;
+            -webkit-tap-highlight-color: transparent;
             background: var(--bg);
             color: var(--text);
             font-family: var(--sans);
@@ -182,9 +189,7 @@
             text-decoration: none;
             transition: transform 0.2s, filter 0.2s, background 0.2s;
         }
-        .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
         .btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
-        .btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
 
         /* ---------- Header ---------- */
         .site-header {
@@ -210,7 +215,6 @@
             text-decoration: none;
             padding: 8px 0;
         }
-        .site-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
         /* ---------- Intro: letters lock in, a bar fills, the curtain lifts ---------- */
         .intro { display: none; }
@@ -332,7 +336,6 @@
             transition: color 0.2s;
         }
         .big-marquee .row-m + .row-m span { color: var(--surface-2); -webkit-text-stroke: 0; }
-        .big-marquee span:hover { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
         .big-marquee span.sep { color: var(--accent); -webkit-text-stroke: 0; font-size: clamp(1.4rem, 4vw, 3.5rem); align-self: center; }
 
         /* ---------- About: words light up as you scroll, the cursor is a flashlight ---------- */
@@ -405,8 +408,6 @@
             transform-origin: bottom;
             transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
         }
-        .row:hover::before { transform: scaleY(1); }
-        .row:hover, .row:hover p, .row:hover .num { color: var(--on-color); }
         .row .num { font-family: var(--mono); font-size: 0.8rem; color: var(--c); padding-top: 0.9em; transition: color 0.35s; }
         .row h3 { margin: 0; font-size: clamp(2.2rem, 6.4vw, 5.2rem); letter-spacing: -0.045em; line-height: 1; }
         .row p { grid-column: 2; margin: 0; max-width: 30em; color: var(--muted); font-size: 1.05rem; transition: color 0.35s; }
@@ -463,7 +464,6 @@
             text-decoration: none;
             transition: background 0.2s;
         }
-        .pbtn:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
 
         /* ---------- Playground: tiles on a 3D cylinder (desktop), a swipe row (phones) ---------- */
         .tiles {
@@ -543,7 +543,6 @@
             font: 800 1.2rem var(--sans);
             cursor: pointer;
         }
-        .cyl-nav button:hover { border-color: var(--accent); }
 
         /* ---------- Background: editorial rows ---------- */
         .bg-row {
@@ -608,16 +607,13 @@
             overflow-wrap: anywhere;
             transition: color 0.2s;
         }
-        .mail:hover { color: var(--accent); }
         .c-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px; }
         .c-links a { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; }
-        .c-links a:hover { color: var(--accent); }
 
         /* ---------- Footer ---------- */
         footer { border-top: 1px solid var(--line); padding: 28px 0 36px; }
         .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
         .foot a { text-decoration: none; }
-        .foot a:hover { color: var(--accent); }
 
         /* ---------- Theme button in the header ---------- */
         .theme-btn {
@@ -634,7 +630,6 @@
             cursor: pointer;
         }
         .theme-btn svg { width: 22px; height: 22px; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-        .theme-btn:hover svg { transform: rotate(45deg); }
         .theme-name {
             position: absolute;
             top: calc(100% + 4px);
@@ -655,6 +650,22 @@
             transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease !important;
         }
 
+        /* ---------- Hover effects, only where a real pointer can hover ---------- */
+        @media (hover: hover) {
+            .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+            .btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
+            .site-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+            .big-marquee span:hover { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
+            .row:hover::before { transform: scaleY(1); }
+            .row:hover, .row:hover p, .row:hover .num { color: var(--on-color); }
+            .pbtn:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+            .cyl-nav button:hover { border-color: var(--accent); }
+            .mail:hover { color: var(--accent); }
+            .c-links a:hover { color: var(--accent); }
+            .foot a:hover { color: var(--accent); }
+            .theme-btn:hover svg { transform: rotate(45deg); }
+        }
+
         /* ---------- Scroll reveal ---------- */
         .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
         .reveal.in { opacity: 1; transform: none; }
@@ -671,8 +682,40 @@
             .bg-row { grid-template-columns: 1fr 1.3fr; gap: 40px; padding: 36px 0; }
             .numbers { grid-template-columns: repeat(2, minmax(0, 360px)); }
         }
+        /* ---------- Phones and small tablets ---------- */
+        @media (max-width: 759px) {
+            html { scroll-padding-top: 60px; }
+            /* A solid, blurred header reads better over long text than the blended one */
+            .site-header {
+                mix-blend-mode: normal;
+                color: var(--text);
+                background: color-mix(in srgb, var(--bg) 84%, transparent);
+                -webkit-backdrop-filter: blur(14px);
+                backdrop-filter: blur(14px);
+                border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+            }
+            .site-header .wrap { height: 60px; }
+            .brand .o { color: var(--accent) !important; }
+            .site-nav { gap: 2px; }
+            .site-nav a { padding: 14px 7px; }
+            .theme-btn { width: 44px; height: 44px; margin-left: 0; margin-right: -10px; }
+            .theme-name { top: calc(100% + 2px); right: 4px; }
+            .hero { padding-top: 84px; }
+            .hero-line { font-size: clamp(2.2rem, 9vw, 3rem); }
+            .hero-actions { width: 100%; }
+            .hero-actions .btn { flex: 1; justify-content: center; }
+            .hero-foot .label { display: none; }
+            .pwrap { height: 150vh; }
+            .pwrap:last-child { height: 120vh; }
+            .pin { padding-top: 80px; padding-bottom: 28px; }
+            .tiles { scroll-padding: 0 var(--gutter); }
+            .c-links a, .foot a { display: inline-block; padding: 12px 0; }
+            .mail { padding: 6px 0; }
+            #contact { padding-top: 110px; }
+        }
+        .swipe-hint { margin: 0; padding: 0 var(--gutter); }
+        .tiles.cyl ~ .swipe-hint { display: none; }
         @media (max-width: 520px) {
-            .site-nav { gap: 14px; }
             .hero-meta .label:nth-child(3) { display: none; }
         }
 
@@ -887,6 +930,7 @@
                 <a class="tile" style="--c: var(--sand)" href="https://kontraf.github.io/prompt-generator/" target="_blank" rel="noopener"><span class="ix">12</span><span><b>Prompt Generator</b><br><small>HTML, CSS, JavaScript</small></span></a>
                 <a class="tile" style="--c: var(--peri)" href="https://kontraf.github.io/movie-swiper/" target="_blank" rel="noopener"><span class="ix">13</span><span><b>Movie Swiper</b><br><small>HTML, JavaScript, Tailwind CSS</small></span></a>
             </div>
+            <p class="label swipe-hint">Swipe for more →</p>
             <div class="cyl-nav">
                 <button type="button" aria-label="Previous project">&larr;</button>
                 <p class="label">Drag or scroll to spin</p>
@@ -1299,7 +1343,9 @@
                 };
                 window.addEventListener('pointermove', setPointer, { passive: true });
                 window.addEventListener('pointerdown', setPointer, { passive: true });
-                window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') mouse.x = mouse.y = -1e4; });
+                var release = function (e) { if (e.pointerType !== 'mouse') mouse.x = mouse.y = -1e4; };
+                window.addEventListener('pointerup', release);
+                window.addEventListener('pointercancel', release);
                 document.addEventListener('pointerleave', function () { mouse.x = mouse.y = -1e4; });
 
                 document.fonts.ready.then(function () {
