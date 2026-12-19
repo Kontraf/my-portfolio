@@ -1198,6 +1198,9 @@
                 var rgbOf = function (c) { var m = c.match(/[\d.]+/g) || [0, 0, 0]; return [+m[0], +m[1], +m[2]]; };
 
                 function build() {
+                    // Read the final colours: no theme fade, no fade back from transparent
+                    var spans = el.querySelectorAll('.w');
+                    spans.forEach(function (sp) { sp.style.setProperty('transition', 'none', 'important'); });
                     el.classList.remove('particles');
                     var er = el.getBoundingClientRect();
                     scale = er.width / (el.offsetWidth || 1) || 1;
@@ -1211,7 +1214,7 @@
                     o.textAlign = 'center';
                     cols = [];
                     var idx = {}, fs = 0;
-                    el.querySelectorAll('.w').forEach(function (sp) {
+                    spans.forEach(function (sp) {
                         var cs = getComputedStyle(sp);
                         if (!(cs.color in idx)) { idx[cs.color] = cols.length; cols.push(cs.color); }
                         o.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
@@ -1254,7 +1257,10 @@
                         }
                     }
                     built = true;
-                    el.classList.add('particles');
+                    // Only hide the real text if the particles actually formed
+                    if (n > 0) el.classList.add('particles');
+                    void el.offsetWidth;
+                    spans.forEach(function (sp) { sp.style.removeProperty('transition'); });
                     if (!running) frame();
                 }
 
