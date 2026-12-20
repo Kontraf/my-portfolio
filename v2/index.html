@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="George Contrafouris — software engineer and web developer building useful digital products.">
+  <meta property="og:title" content="George Contrafouris — Software Engineer">
+  <meta property="og:description" content="I design, build and ship digital products. Explore selected work, experiments and ways to collaborate.">
+  <title>George Contrafouris — Software Engineer & Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#10110f;--panel:#171915;--panel2:#1d201a;--ink:#f2f1e9;--muted:#a1a398;--line:#34372e;--lime:#c8f169;--mono:'DM Mono',monospace;--sans:'Manrope',sans-serif;--max:1240px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:5px}.wrap{width:min(var(--max),calc(100% - 64px));margin:auto}.mono,.eyebrow,.nav,.tag,.meta{font-family:var(--mono);text-transform:uppercase;letter-spacing:.07em;font-size:11px}.muted{color:var(--muted)}.lime{color:var(--lime)}
+    .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font-weight:800;font-size:19px;letter-spacing:-.07em}.brand i{font-style:normal;color:var(--lime)}.nav{display:flex;align-items:center;gap:32px}.nav a{color:#c4c5ba;transition:color .2s}.nav a:hover{color:var(--lime)}.nav .nav-cta{border:1px solid var(--line);padding:10px 16px;border-radius:3px;color:var(--ink)}
+    .hero{min-height:calc(100svh - 78px);display:flex;flex-direction:column;justify-content:space-between;padding:76px 0 34px;position:relative}.hero:after{content:"";position:absolute;right:4%;top:16%;width:32vw;height:32vw;max-width:440px;max-height:440px;border:1px solid #c8f16920;border-radius:50%;box-shadow:0 0 0 55px #c8f16908,0 0 0 110px #c8f16905;pointer-events:none}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;z-index:1}.status{display:inline-flex;align-items:center;gap:10px;color:var(--muted)}.dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 14px #c8f169}.hero-main{position:relative;z-index:1;padding:90px 0 70px}.hero h1{font-size:clamp(64px,11.2vw,150px);line-height:.91;letter-spacing:-.095em;font-weight:600;margin:0;max-width:1050px}.hero h1 span{color:var(--lime)}.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:36px;position:relative;z-index:1}.intro{max-width:490px;color:#c0c1b6;font-size:17px;line-height:1.75}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 19px;background:var(--lime);color:#151710;font-size:12px;font-weight:800;border:1px solid var(--lime);transition:transform .2s,background .2s}.button:hover{transform:translateY(-3px);background:#d8ff88}.button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}.button.secondary:hover{border-color:var(--lime);color:var(--lime)}.hero-index{text-align:right;color:var(--muted)}
+    section{padding:125px 0;border-top:1px solid #ffffff12}.section-head{display:flex;justify-content:space-between;align-items:start;gap:30px;margin-bottom:58px}.eyebrow{color:var(--lime)}h2{font-size:clamp(42px,6.5vw,82px);line-height:.98;letter-spacing:-.075em;font-weight:600;margin:15px 0 0}.section-note{max-width:330px;color:var(--muted);font-size:14px;margin:10px 0 0}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:10vw}.about-copy{font-size:clamp(20px,2.4vw,30px);line-height:1.48;letter-spacing:-.04em;margin:0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.stat{background:var(--bg);padding:26px}.stat strong{display:block;font-size:clamp(38px,5vw,60px);letter-spacing:-.08em;line-height:1.1}.stat span{font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+    .work-list{border-top:1px solid var(--line)}.project{display:grid;grid-template-columns:70px minmax(0,1fr) 230px;gap:25px;padding:32px 0;border-bottom:1px solid var(--line);align-items:start;transition:padding .25s}.project:hover{padding-left:12px;padding-right:12px;background:linear-gradient(90deg,#c8f1690a,transparent)}.project-no{font:12px var(--mono);color:var(--lime);padding-top:8px}.project h3{font-size:clamp(25px,3vw,39px);line-height:1.12;letter-spacing:-.06em;margin:0 0 12px;font-weight:600}.project p{max-width:620px;color:var(--muted);font-size:14px;margin:0}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.tag{font-size:9px;color:#c3c4b9;border:1px solid var(--line);padding:6px 9px}.project-link{justify-self:end;align-self:center;color:var(--lime);font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em}.project-link span{font-size:18px;margin-left:8px}
+    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.service{background:var(--bg);padding:26px 22px;min-height:220px}.service .num{font:11px var(--mono);color:var(--lime)}.service h3{font-size:20px;letter-spacing:-.05em;margin:40px 0 10px}.service p{font-size:13px;color:var(--muted);margin:0}
+    .timeline{display:grid;grid-template-columns:1fr 1fr;gap:70px}.timeline h3{font-size:23px;letter-spacing:-.05em;margin:0 0 22px}.entry{padding:19px 0;border-top:1px solid var(--line)}.entry-head{display:flex;justify-content:space-between;gap:15px}.entry strong{font-size:15px}.entry time{font:10px var(--mono);color:var(--lime);white-space:nowrap}.entry p{font-size:13px;color:var(--muted);margin:7px 0 0}.certs{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.cert{background:var(--bg);padding:20px}.cert strong{display:block;font-size:14px}.cert span{font-size:12px;color:var(--muted)}
+    .contact{padding:120px 0 60px}.contact-box{background:var(--lime);color:#151710;padding:clamp(32px,7vw,85px);display:flex;justify-content:space-between;align-items:end;gap:35px}.contact-box .eyebrow{color:#34421e}.contact-box h2{max-width:720px;font-size:clamp(50px,8vw,100px)}.contact-box p{max-width:340px;color:#39452a;font-size:14px}.contact-box .button{background:#151710;color:var(--ink);border-color:#151710}.contact-box .button:hover{background:#30372a}.footer{display:flex;justify-content:space-between;gap:20px;padding:30px 0;color:var(--muted);font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em}.footer a:hover{color:var(--lime)}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}.delay{transition-delay:.12s}.delay2{transition-delay:.22s}
+    @media(max-width:800px){.wrap{width:calc(100% - 40px)}.nav{gap:16px}.nav a:not(.nav-cta){display:none}.hero{padding-top:48px}.hero-main{padding:100px 0 70px}.hero:after{right:-16%;top:25%;width:75vw;height:75vw}.hero-bottom,.section-head{align-items:start;flex-direction:column}.hero-index{text-align:left}.about-grid,.timeline{grid-template-columns:1fr;gap:42px}.services{grid-template-columns:repeat(2,1fr)}.project{grid-template-columns:38px 1fr;gap:12px}.project-link{grid-column:2;justify-self:start;margin-top:10px}.contact-box{align-items:start;flex-direction:column}.footer{flex-wrap:wrap}}
+    @media(max-width:480px){.topbar{height:68px}.hero{min-height:calc(100svh - 68px)}.hero h1{font-size:clamp(59px,16vw,82px)}.hero-main{padding:90px 0 65px}.intro{font-size:15px}.hero-top{align-items:start;flex-direction:column}.section-head{margin-bottom:38px}section{padding:90px 0}.services,.certs{grid-template-columns:1fr}.service{min-height:175px}.service h3{margin-top:24px}.stat{padding:19px}.contact{padding:80px 0 35px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#top">KONTRA<i>.</i></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#work">Work</a><a href="#background">Background</a><a class="nav-cta" href="#contact">Let's talk ↗</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero" style="border:0;padding-left:0;padding-right:0">
+        <div class="hero-top mono"><span>Portfolio / 2026</span><span class="status"><i class="dot"></i> Available for select projects</span></div>
+        <div class="hero-main">
+          <div class="eyebrow">Software engineering · Web development · Product thinking</div>
+          <h1>Ideas into<br><span>interfaces.</span><br>Code into<br>impact<span>.</span></h1>
+        </div>
+        <div class="hero-bottom">
+          <div><p class="intro">I'm George Contrafouris — an electrical and computer engineering student and developer who enjoys turning complex problems into clear, useful digital experiences.</p><div class="actions"><a class="button" href="#work">Explore selected work ↘</a><a class="button secondary" href="../cv.pdf" target="_blank" rel="noreferrer">View résumé ↗</a></div></div>
+          <div class="hero-index mono">Based in Patras, Greece<br>Working worldwide<br><span class="lime">38°14′N 21°44′E</span></div>
+        </div>
+      </section>
+      <section id="about">
+        <div class="section-head reveal"><div><div class="eyebrow">01 / A little about me</div><h2>Curious by nature.<br><span class="muted">Builder by choice.</span></h2></div><p class="section-note">I care about the details behind the interface: the architecture, the performance, the security and the people using the product.</p></div>
+        <div class="about-grid"><p class="about-copy reveal">I study Electrical & Computer Engineering at the University of the Peloponnese, where I ranked <span class="lime">7th</span> among admitted students. Outside university, I build web apps, ship websites for real clients and experiment with trading systems and AI-powered tools. When I'm away from the keyboard, you'll probably find me in the pool playing water polo.</p>
+          <div class="stats reveal delay"><div class="stat"><strong>20</strong><span>GitHub repositories</span></div><div class="stat"><strong>13</strong><span>Live projects</span></div><div class="stat"><strong>7<sup>th</sup></strong><span>Admission ranking</span></div><div class="stat"><strong>3</strong><span>Languages</span></div></div>
+        </div>
+      </section>
+      <section id="work">
+        <div class="section-head reveal"><div><div class="eyebrow">02 / Selected work</div><h2>Made to work.<br><span class="muted">Built to matter.</span></h2></div><p class="section-note">A selection of products, platforms and experiments — from client-facing websites to systems that connect APIs, data and interfaces.</p></div>
+        <div class="work-list">
+          <article class="project reveal"><div class="project-no">01</div><div><h3>Airrion</h3><p>A bilingual website for a University of Patras student initiative designing and building a wind turbine. Includes news, team, sponsors, gallery and an admin panel for content management.</p><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">EJS</span><span class="tag">SQLite</span></div></div><a class="project-link" href="https://airrion.gr" target="_blank" rel="noreferrer">Visit project <span>↗</span></a></article>
+          <article class="project reveal"><div class="project-no">02</div><div><h3>Getaquote</h3><p>A lead-generation website built for a B2B client. Greek and English content, light and dark themes, plus a secure contact flow with Turnstile, rate limiting and a strict Content Security Policy.</p><div class="tags"><span class="tag">Astro</span><span class="tag">TypeScript</span><span class="tag">Cloudflare Workers</span><span class="tag">Security</span></div></div><a class="project-link" href="https://getaquote.gr" target="_blank" rel="noreferrer">Visit project <span>↗</span></a></article>
+          <article class="project reveal"><div class="project-no">03</div><div><h3>Humale</h3><p>A wellbeing platform for men in midlife. As Web Operations Lead, I manage the frontend experience: responsive pages, landing pages, CMS workflows and ongoing improvements.</p><div class="tags"><span class="tag">Web operations</span><span class="tag">Frontend</span><span class="tag">CMS</span></div></div><a class="project-link" href="https://humale.eu" target="_blank" rel="noreferrer">Visit project <span>↗</span></a></article>
+          <article class="project reveal"><div class="project-no">04</div><div><h3>Grid Trading Bot</h3><p>A live grid-trading system for Binance with order tracking, exchange API integration and real-time sockets. The dashboard is private; a public write-up explains the system and simulation.</p><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">CCXT</span><span class="tag">WebSockets</span></div></div><a class="project-link" href="../gridbot.html">Read case study <span>↗</span></a></article>
+          <article class="project reveal"><div class="project-no">05</div><div><h3>Presentation Maker</h3><p>Turn a topic into a complete slide deck with layouts and matching stock photography, then export it as a PowerPoint presentation.</p><div class="tags"><span class="tag">Next.js</span><span class="tag">Gemini API</span><span class="tag">PptxGenJS</span><span class="tag">Tailwind CSS</span></div></div><a class="project-link" href="https://presentation-maker-xi.vercel.app/" target="_blank" rel="noreferrer">Try the app <span>↗</span></a></article>
+        </div>
+      </section>
+      <section id="capabilities">
+        <div class="section-head reveal"><div><div class="eyebrow">03 / What I do</div><h2>From first sketch<br><span class="muted">to final deploy.</span></h2></div><p class="section-note">I like working across the stack, with a focus on thoughtful interfaces and dependable engineering underneath.</p></div>
+        <div class="services">
+          <article class="service reveal"><span class="num">01 / BUILD</span><h3>Web applications</h3><p>Responsive, accessible interfaces and full-stack applications designed around real workflows.</p></article>
+          <article class="service reveal delay"><span class="num">02 / CONNECT</span><h3>APIs & systems</h3><p>Integrations, dashboards, real-time data and backend services that make products useful.</p></article>
+          <article class="service reveal delay2"><span class="num">03 / EXPLORE</span><h3>AI-powered tools</h3><p>Practical AI features that help people create, understand and get things done.</p></article>
+          <article class="service reveal"><span class="num">04 / IMPROVE</span><h3>Product operations</h3><p>Frontend maintenance, performance, security and continuous product improvements.</p></article>
+        </div>
+      </section>
+      <section id="background">
+        <div class="section-head reveal"><div><div class="eyebrow">04 / Beyond the screen</div><h2>Experience shapes<br><span class="muted">the engineer.</span></h2></div><p class="section-note">Teamwork, communication and consistency matter just as much as technical ability.</p></div>
+        <div class="timeline">
+          <div class="reveal"><h3>Experience & education</h3>
+            <div class="entry"><div class="entry-head"><strong>Electrical & Computer Engineering</strong><time>2025 — NOW</time></div><p>University of the Peloponnese · Integrated Master's programme. Ranked 7th among admitted students.</p></div>
+            <div class="entry"><div class="entry-head"><strong>Web Operations Lead · Humale</strong><time>ONGOING</time></div><p>Frontend operations, CMS workflows, landing pages and ongoing site improvements.</p></div>
+            <div class="entry"><div class="entry-head"><strong>Water polo · NE Patron</strong><time>2025 — NOW</time></div><p>Competing since 2019. Previously played for Nireas Geraka; top-10 team in Greece in 2022.</p></div>
+            <div class="entry"><div class="entry-head"><strong>Student Council President</strong><time>2024 — 2025</time></div><p>I.M. Panagiotopoulos High School. Elected by fellow students and led student initiatives.</p></div>
+          </div>
+          <div class="reveal delay"><h3>Certifications & languages</h3><div class="certs">
+            <div class="cert"><strong>Back-End Development and APIs</strong><span>freeCodeCamp · 2026</span></div>
+            <div class="cert"><strong>AI For Business Specialization</strong><span>University of Pennsylvania · 2026</span></div>
+            <div class="cert"><strong>Google AI Professional Certificate</strong><span>Google · 2026</span></div>
+            <div class="cert"><strong>AI for App Building</strong><span>Google · 2026</span></div>
+          </div><div class="entry" style="margin-top:26px"><strong>Languages</strong><p>Greek — Native · English — Fluent · German — B2 (Goethe-Zertifikat)</p></div><div class="entry"><strong>Debate & Model United Nations</strong><p>International delegate at MUNUC (University of Chicago) and CUIMUN (University of Cambridge), with multiple debate tournament placements.</p></div><a class="project-link" style="display:inline-block;margin-top:20px" href="../cv.pdf" target="_blank" rel="noreferrer">Full résumé <span>↗</span></a></div>
+        </div>
+      </section>
+      <section class="contact" id="contact"><div class="contact-box reveal"><div><div class="eyebrow">05 / Have something in mind?</div><h2>Let's make<br>it happen.</h2></div><div><p>Have a project, an opportunity or an interesting problem? I'd be glad to hear about it. I'm based in Patras and open to working worldwide.</p><a class="button" href="mailto:georgecontrafouris@gmail.com">Start a conversation ↗</a></div></div></section>
+    </main>
+    <footer class="footer"><span>© 2026 George Contrafouris · Kontra</span><span><a href="https://github.com/Kontraf" target="_blank" rel="noreferrer">GitHub ↗</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/george-contrafouris-a53364384/" target="_blank" rel="noreferrer">LinkedIn ↗</a></span><a href="#top">Back to top ↑</a></footer>
+  </div>
+  <script>
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), {threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
