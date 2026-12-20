@@ -31,7 +31,7 @@
             "url": "https://kontraf.github.io/my-portfolio/",
             "email": "mailto:georgecontrafouris@gmail.com",
             "jobTitle": "Web developer and electrical and computer engineering student",
-            "description": "Electrical and computer engineering student in Patras who builds web apps, trading tools and websites for clients, and plays water polo.",
+            "description": "Electrical and computer engineering student in Patras (ranked 7th of all students admitted to his department) who builds web apps, trading tools and websites for clients, and plays water polo.",
             "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Patras",
@@ -54,11 +54,66 @@
             ],
             "knowsLanguage": [
                 "Greek",
-                "English"
+                "English",
+                "German"
             ],
             "sameAs": [
                 "https://github.com/Kontraf",
                 "https://www.linkedin.com/in/george-contrafouris-a53364384/"
+            ],
+            "hasCredential": [
+                {
+                    "@type": "EducationalOccupationalCredential",
+                    "name": "Back-End Development and APIs",
+                    "credentialCategory": "certificate",
+                    "recognizedBy": {
+                        "@type": "Organization",
+                        "name": "freeCodeCamp"
+                    },
+                    "url": "https://www.freecodecamp.org/certification/kontraf/back-end-development-and-apis-v9"
+                },
+                {
+                    "@type": "EducationalOccupationalCredential",
+                    "name": "AI For Business Specialization",
+                    "credentialCategory": "certificate",
+                    "recognizedBy": {
+                        "@type": "Organization",
+                        "name": "University of Pennsylvania (Wharton)"
+                    },
+                    "url": "https://www.coursera.org/account/accomplishments/specialization/MI90SMCK8QFT"
+                },
+                {
+                    "@type": "EducationalOccupationalCredential",
+                    "name": "Google AI Professional Certificate",
+                    "credentialCategory": "certificate",
+                    "recognizedBy": {
+                        "@type": "Organization",
+                        "name": "Google"
+                    },
+                    "url": "https://www.coursera.org/account/accomplishments/specialization/M58H5RAH7167"
+                },
+                {
+                    "@type": "EducationalOccupationalCredential",
+                    "name": "AI for App Building",
+                    "credentialCategory": "certificate",
+                    "recognizedBy": {
+                        "@type": "Organization",
+                        "name": "Google"
+                    },
+                    "url": "https://www.coursera.org/account/accomplishments/records/OMXUQK3QMKX2"
+                }
+            ],
+            "worksFor": [
+                {
+                    "@type": "Organization",
+                    "name": "Humale",
+                    "url": "https://humale.eu"
+                },
+                {
+                    "@type": "Organization",
+                    "name": "Getaquote",
+                    "url": "https://getaquote.gr"
+                }
             ]
         }
     }
@@ -555,6 +610,22 @@
         .bg-row p { margin: 0 0 6px; font-size: 1.1rem; }
         .bg-row p:last-child { margin-bottom: 0; }
         .bg-row .when { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; color: var(--muted); }
+        .verify {
+            display: inline-flex;
+            align-items: center;
+            min-height: 40px;
+            margin-top: 8px;
+            padding: 0 18px;
+            border-radius: 999px;
+            border: 1.5px solid var(--c);
+            color: var(--c);
+            font-weight: 800;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .cert-note { margin: 22px 0 0; color: var(--muted); }
+        .cert-note a { color: var(--text); text-underline-offset: 3px; }
 
         /* ---------- Contact: the sun sets as you scroll in, then the stars come out ---------- */
         #contact {
@@ -664,6 +735,7 @@
             .c-links a:hover { color: var(--accent); }
             .foot a:hover { color: var(--accent); }
             .theme-btn:hover svg { transform: rotate(45deg); }
+            .verify:hover { background: var(--c); color: var(--on-color); }
         }
 
         /* ---------- Scroll reveal ---------- */
@@ -680,7 +752,7 @@
             .pbottom { grid-template-columns: 1.4fr 1fr; align-items: end; }
             .pbtn { justify-self: end; }
             .bg-row { grid-template-columns: 1fr 1.3fr; gap: 40px; padding: 36px 0; }
-            .numbers { grid-template-columns: repeat(2, minmax(0, 360px)); }
+            .numbers { grid-template-columns: repeat(3, minmax(0, 340px)); }
         }
         /* ---------- Phones and small tablets ---------- */
         @media (max-width: 759px) {
@@ -866,6 +938,7 @@
                 <div class="numbers reveal">
                     <div style="--c: var(--accent)"><strong data-count="20">20</strong><p class="label">Repositories</p></div>
                     <div style="--c: var(--green)"><strong data-count="13">13</strong><p class="label">Live projects</p></div>
+                    <div style="--c: var(--violet)"><strong data-count="7" data-suffix="th">7th</strong><p class="label">Of all students admitted to my department</p></div>
                 </div>
             </div>
         </section>
@@ -879,7 +952,7 @@
                     <li class="row" style="--c: var(--amber)"><span class="num">01</span><h3>Web apps</h3><p>Fast, responsive tools that work on a phone as well as a desktop, from tactics boards to dashboards.</p></li>
                     <li class="row" style="--c: var(--green)"><span class="num">02</span><h3>Trading tools</h3><p>Grid trading on Binance with live order tracking, built on exchange APIs and real-time sockets. Runs privately.</p></li>
                     <li class="row" style="--c: var(--violet)"><span class="num">03</span><h3>AI in apps</h3><p>Language-model features that do something useful, like turning a topic into a finished slide deck.</p></li>
-                    <li class="row" style="--c: var(--blue)"><span class="num">04</span><h3>Content platforms</h3><p>I built the frontend of Humale, a site with plain-language articles on health, identity and responsibility.</p></li>
+                    <li class="row" style="--c: var(--blue)"><span class="num">04</span><h3>Content platforms</h3><p>As Web Operations Lead at Humale, I run the frontend of a site with plain-language articles on health, identity and responsibility.</p></li>
                 </ol>
             </div>
         </section>
@@ -911,7 +984,7 @@
                         <div class="pbottom">
                             <div>
                                 <p>A lead-generation website for a B2B company, built for the client. Greek and English, light and dark themes, and a contact form secured with Turnstile, rate limiting and a strict Content Security Policy.</p>
-                                <div class="tags"><span>Astro</span><span>Cloudflare Workers</span><span>Turnstile</span></div>
+                                <div class="tags"><span>Astro</span><span>TypeScript</span><span>Cloudflare Workers</span><span>Turnstile</span></div>
                             </div>
                             <a class="pbtn" href="https://getaquote.gr" target="_blank" rel="noopener">Visit site ↗</a>
                         </div>
@@ -919,12 +992,12 @@
                 </article>
                 <article class="pwrap" style="--c: #1d2d56; --fg: #f1ece2">
                     <div class="panel"><div class="pin">
-                        <div class="ptop"><span>03 / 05</span><span>Frontend</span></div>
+                        <div class="ptop"><span>03 / 05</span><span>Web Operations Lead</span></div>
                         <div><img class="logo" src="assets/humale-logo.svg" alt="Humale logo"><h3 class="sr">Humale</h3></div>
                         <div class="pbottom">
                             <div>
-                                <p>A wellbeing site for men in midlife. Articles cover physical health, identity, mental health and responsibility, in plain language. I built the frontend.</p>
-                                <div class="tags"><span>Frontend</span></div>
+                                <p>A wellbeing site for men in midlife. Articles cover physical health, identity, mental health and responsibility, in plain language. As Web Operations Lead I run the frontend on its CMS: responsive pages, new landing pages and fixes.</p>
+                                <div class="tags"><span>Web Operations Lead</span><span>CMS</span><span>Frontend</span></div>
                             </div>
                             <a class="pbtn" href="https://humale.eu" target="_blank" rel="noopener">Visit site ↗</a>
                         </div>
@@ -1000,25 +1073,29 @@
                         <div>
                             <p>Integrated Master's in Electrical and Computer Engineering, University of the Peloponnese.</p>
                             <p class="when">2025 to present</p>
+                            <p><b>Ranked 7th of all students admitted to the department.</b></p>
                             <p>Focus on software, systems engineering and the foundations of computing.</p>
-                            <p>Google AI Specialization: Professional Certificate and AI for App Building, issued May 2026.</p>
                         </div>
                     </div>
                     <div class="bg-row" style="--c: var(--blue)">
                         <h3>Water polo</h3>
-                        <div><p>Currently playing for NE Patron (NEP). My team ranked among the top 10 in Greece in 2022.</p></div>
+                        <div>
+                            <p>Competing since 2019. Now playing for NE Patron (NEP).</p>
+                            <p class="when">NE Patron, 2025 to present · Nireas Geraka, 2019 to 2025</p>
+                            <p>Top-10 team in Greece with Nireas Geraka in 2022, and many regional tournaments.</p>
+                        </div>
                     </div>
                     <div class="bg-row" style="--c: var(--pink)">
                         <h3>Debate and Model UN</h3>
                         <div>
-                            <p>Represented the Netherlands at MUNUC in 2023 and 2024, and France at CUIMUN.</p>
-                            <p>Semi-finalist at PFAT 2024, 10th best team at PFAT 2022, novice finalist at the Deree Invitational LXI.</p>
+                            <p>International delegate: twice at MUNUC, University of Chicago (2023 and 2024, representing the Netherlands), and once at CUIMUN, University of Cambridge (2023, representing France).</p>
+                            <p>Semi-finalist at PFAT 2024, 10th best team at PFAT 2022, novice finalist at the Deree Invitational LXI, 3rd best ESL speaker at Edinburgh Junior 2021, finalist at the 2nd Internal Forensics at IMP, 4th best speaker at the Athens Debate Summer Camp.</p>
                         </div>
                     </div>
                     <div class="bg-row" style="--c: var(--lime)">
                         <h3>Student Council</h3>
                         <div>
-                            <p>President at I.M. Panagiotopoulos High School.</p>
+                            <p>President at I.M. Panagiotopoulos High School. Elected by fellow students; led student initiatives and events, working with the administration to improve student life.</p>
                             <p class="when">2024 to 2025</p>
                         </div>
                     </div>
@@ -1031,9 +1108,52 @@
                     </div>
                     <div class="bg-row" style="--c: var(--violet)">
                         <h3>Languages</h3>
-                        <div><p>Greek (native), English (fluent).</p></div>
+                        <div><p>Greek (native), English (fluent), German (B2, Goethe-Zertifikat).</p></div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section id="certifications">
+            <div class="wrap">
+                <p class="label"><b>(06)</b> Certifications</p>
+                <h2>Certified, and you can check.</h2>
+                <div class="bg-rows" data-warp>
+                    <div class="bg-row cert" style="--c: var(--green)">
+                        <h3>Back-End Development and APIs</h3>
+                        <div>
+                            <p>freeCodeCamp. About 300 hours of coursework and projects.</p>
+                            <p class="when">November 2026</p>
+                            <a class="verify" href="https://www.freecodecamp.org/certification/kontraf/back-end-development-and-apis-v9" target="_blank" rel="noopener">Verify ↗</a>
+                        </div>
+                    </div>
+                    <div class="bg-row cert" style="--c: var(--blue)">
+                        <h3>AI For Business Specialization</h3>
+                        <div>
+                            <p>University of Pennsylvania (Wharton), on Coursera.</p>
+                            <p class="when">November 2026 · ID MI90SMCK8QFT</p>
+                            <a class="verify" href="https://www.coursera.org/account/accomplishments/specialization/MI90SMCK8QFT" target="_blank" rel="noopener">Verify ↗</a>
+                        </div>
+                    </div>
+                    <div class="bg-row cert" style="--c: var(--amber)">
+                        <h3>Google AI Professional Certificate</h3>
+                        <div>
+                            <p>Google, on Coursera.</p>
+                            <p class="when">May 2026 · ID M58H5RAH7167</p>
+                            <a class="verify" href="https://www.coursera.org/account/accomplishments/specialization/M58H5RAH7167" target="_blank" rel="noopener">Verify ↗</a>
+                        </div>
+                    </div>
+                    <div class="bg-row cert" style="--c: var(--violet)">
+                        <h3>AI for App Building</h3>
+                        <div>
+                            <p>Google, on Coursera.</p>
+                            <p class="when">May 2026</p>
+                            <a class="verify" href="https://www.coursera.org/account/accomplishments/records/OMXUQK3QMKX2" target="_blank" rel="noopener">Verify ↗</a>
+                        </div>
+                    </div>
+                </div>
+                <p class="cert-note">Also attended Google's workshop <a href="certificates/ai-in-the-workplace.png" target="_blank" rel="noopener">AI in the Workplace</a>, April 2026.</p>
             </div>
         </section>
 
@@ -1043,7 +1163,7 @@
             <div class="sun" aria-hidden="true"></div>
             <canvas class="stars" aria-hidden="true"></canvas>
             <div class="wrap">
-                <p class="label"><b>(06)</b> Contact</p>
+                <p class="label"><b>(07)</b> Contact</p>
                 <h2 class="cta-title" data-particles data-step="3" data-phone="words"><span class="w">Let's</span> <span class="w">build</span> <span class="w">something</span> <span class="w acc">together.</span></h2>
                 <p class="cta-text">I'm in Patras, Greece, and open to engineering and web projects anywhere. Email is the quickest way to reach me.</p>
                 <a class="mail" href="mailto:georgecontrafouris@gmail.com">georgecontrafouris@gmail.com</a>
@@ -1208,14 +1328,15 @@
             document.querySelectorAll('[data-count]').forEach(function (el) {
                 if (reduce || !('IntersectionObserver' in window)) return;
                 var target = +el.dataset.count;
-                el.textContent = '0';
+                var suffix = el.dataset.suffix || '';
+                el.textContent = '0' + suffix;
                 var o = new IntersectionObserver(function (en) {
                     if (!en[0].isIntersecting) return;
                     o.disconnect();
                     var t0 = performance.now();
                     (function step(now) {
                         var k = Math.min(1, (now - t0) / 1300);
-                        el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+                        el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))) + suffix;
                         if (k < 1) requestAnimationFrame(step);
                     })(t0);
                 }, { threshold: 0.5 });

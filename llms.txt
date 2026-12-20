@@ -1,6 +1,6 @@
 # George Contrafouris (Kontra)
 
-> George Contrafouris, who goes by "Kontra" online, is an electrical and computer engineering student at the University of the Peloponnese in Patras, Greece. He builds web apps and trading tools, built the frontend of Humale (a wellbeing site for men in midlife), builds websites for clients, and plays water polo for NE Patron (NEP).
+> George Contrafouris, who goes by "Kontra" online, is an electrical and computer engineering student at the University of the Peloponnese in Patras, Greece, ranked 7th of all students admitted to his department. He builds web apps and trading tools, is Web Operations Lead at Humale (a wellbeing site for men in midlife), builds websites for clients such as Getaquote and Airrion, and plays water polo for NE Patron (NEP).
 
 Portfolio: https://kontraf.github.io/my-portfolio/
 GitHub: https://github.com/Kontraf
@@ -13,15 +13,15 @@ Location: Patras, Greece. Open to engineering and web projects anywhere.
 - Web apps: fast, responsive tools that work on a phone as well as a desktop, from tactics boards to dashboards.
 - Trading tools: a grid trading bot running live on Binance with real-time order tracking, built on exchange APIs (CCXT) and WebSockets. It trades real money, so its dashboard is private.
 - AI in apps: language-model features that do something useful, like turning a topic into a finished slide deck.
-- Content platforms: the frontend of Humale, a site with plain-language articles on health, identity and responsibility.
+- Content platforms: as Web Operations Lead at Humale, he runs the frontend of a site with plain-language articles on health, identity and responsibility.
 
 Tools: JavaScript, Node.js, Express, Next.js, React, Astro, Tailwind CSS, WebSockets, CCXT, Chart.js, Web Audio API, Canvas, Gemini API, Cloudflare Workers, SQLite.
 
 ## Featured work
 
 - [Airrion](https://airrion.gr): website of a University of Patras student team that designs and builds a wind turbine. News, team, sponsors and gallery in Greek and English, with an admin panel. Node.js, Express, EJS, SQLite.
-- [Getaquote](https://getaquote.gr): lead-generation website for a B2B company, built for the client. Greek and English, light and dark themes, contact form secured with Turnstile, rate limiting and a strict Content Security Policy. Astro, Cloudflare Workers.
-- [Humale](https://humale.eu): wellbeing site for men in midlife. George built the frontend.
+- [Getaquote](https://getaquote.gr): lead-generation website for a B2B company, built for the client. Greek and English, light and dark themes, contact form secured with Turnstile, rate limiting and a strict Content Security Policy. Astro, TypeScript, Cloudflare Workers.
+- [Humale](https://humale.eu): wellbeing site for men in midlife. George is Web Operations Lead and runs the frontend on its CMS.
 - [Grid Trading Bot](https://kontraf.github.io/my-portfolio/gridbot.html): how his live grid trading bot on Binance works, with an animated simulation. Node.js, Express, CCXT, WebSockets.
 - [Presentation Maker](https://presentation-maker-xi.vercel.app/): type a topic and get a full slide deck with layouts and matching stock photos, exported to PowerPoint. Next.js, Gemini API, PptxGenJS.
 
@@ -36,10 +36,18 @@ Tools: JavaScript, Node.js, Express, Next.js, React, Astro, Tailwind CSS, WebSoc
 - [Prompt Generator](https://kontraf.github.io/prompt-generator/)
 - [Movie Swiper](https://kontraf.github.io/movie-swiper/)
 
+## Certifications
+
+- [Back-End Development and APIs](https://www.freecodecamp.org/certification/kontraf/back-end-development-and-apis-v9), freeCodeCamp, November 2026, about 300 hours.
+- [AI For Business Specialization](https://www.coursera.org/account/accomplishments/specialization/MI90SMCK8QFT), University of Pennsylvania (Wharton), November 2026.
+- [Google AI Professional Certificate](https://www.coursera.org/account/accomplishments/specialization/M58H5RAH7167), Google, May 2026.
+- [AI for App Building](https://www.coursera.org/account/accomplishments/records/OMXUQK3QMKX2), Google, May 2026.
+- Also attended Google's workshop AI in the Workplace, April 2026.
+
 ## Background
 
-- Education: Integrated Master's in Electrical and Computer Engineering, University of the Peloponnese, 2025 to present. Google AI Specialization: Professional Certificate and AI for App Building, issued May 2026.
-- Water polo: plays for NE Patron (NEP). His team ranked among the top 10 in Greece in 2022.
-- Debate and Model UN: represented the Netherlands at MUNUC in 2023 and 2024, and France at CUIMUN. Semi-finalist at PFAT 2024, 10th best team at PFAT 2022, novice finalist at the Deree Invitational LXI.
+- Education: Integrated Master's in Electrical and Computer Engineering, University of the Peloponnese, 2025 to present. Ranked 7th of all students admitted to the department.
+- Water polo: competing since 2019. NE Patron (NEP), 2025 to present; Nireas Geraka, 2019 to 2025, with whom he was on a top-10 team in Greece in 2022.
+- Debate and Model UN: international delegate twice at MUNUC, University of Chicago (2023 and 2024, representing the Netherlands) and once at CUIMUN, University of Cambridge (2023, representing France). Semi-finalist at PFAT 2024, 10th best team at PFAT 2022, novice finalist at the Deree Invitational LXI, 3rd best ESL speaker at Edinburgh Junior 2021, finalist at the 2nd Internal Forensics at IMP, 4th best speaker at the Athens Debate Summer Camp.
 - Student Council: President at I.M. Panagiotopoulos High School, 2024 to 2025.
-- Languages: Greek (native), English (fluent).
+- Languages: Greek (native), English (fluent), German (B2, Goethe-Zertifikat).
