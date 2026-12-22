@@ -1459,12 +1459,22 @@
                         var cs = getComputedStyle(sp);
                         if (!(cs.color in idx)) { idx[cs.color] = cols.length; cols.push(cs.color); }
                         o.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-                        if ('letterSpacing' in o) o.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
+                        if ('letterSpacing' in o) o.letterSpacing = '0px';
                         fs = Math.max(fs, parseFloat(cs.fontSize));
                         var asc = o.measureText('Hg').fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.8;
                         var r = sp.getBoundingClientRect();
+                        // Some browsers (Safari, in-app browsers) draw canvas text wider than the page
+                        // does, e.g. without optical sizing. Squeeze each letter into its real slot.
+                        var ls = parseFloat(cs.letterSpacing) || 0;
+                        var domW = (r.width / scale) - ls * Math.max(1, sp.textContent.length);
+                        var cvW = o.measureText(sp.textContent).width || domW;
+                        var sx = Math.min(1, Math.max(0.6, domW / cvW));
                         o.fillStyle = cs.color;
-                        o.fillText(sp.textContent, (r.left - er.left + r.width / 2) / scale + PAD, (r.top - er.top) / scale + PAD + asc);
+                        o.save();
+                        o.translate((r.left - er.left) / scale + domW / 2 + PAD, (r.top - er.top) / scale + PAD + asc);
+                        o.scale(sx, 1);
+                        o.fillText(sp.textContent, 0, 0);
+                        o.restore();
                     });
                     var rgb = cols.map(rgbOf);
                     var data = o.getImageData(0, 0, off.width, off.height).data;
@@ -1482,6 +1492,14 @@
                             }
                             pts.push(px, py); pc.push(best);
                         }
+                    }
+                    // Safety net: never let the word run off the right edge of the screen
+                    var maxX = 0;
+                    for (var q = 0; q < pts.length; q += 2) if (pts[q] > maxX) maxX = pts[q];
+                    var room = (document.documentElement.clientWidth - 6 - er.left) / scale + PAD;
+                    if (maxX > room && maxX > PAD) {
+                        var f = (room - PAD) / (maxX - PAD);
+                        for (var q2 = 0; q2 < pts.length; q2 += 2) pts[q2] = PAD + (pts[q2] - PAD) * f;
                     }
                     n = pts.length / 2;
                     hx = new Float32Array(n); hy = new Float32Array(n);
@@ -1558,6 +1576,17 @@
                         clearTimeout(rt); rt = setTimeout(build, 150);
                     });
                     document.addEventListener('themechange', function () { setTimeout(build, 30); });
+                    // In-app browsers (Instagram etc.) can settle the font or the screen width late:
+                    // rebuild whenever the word's real box changes size
+                    var lastBox = el.offsetWidth + 'x' + el.offsetHeight;
+                    var rebuild = function () {
+                        var box = el.offsetWidth + 'x' + el.offsetHeight;
+                        if (box === lastBox) return;
+                        lastBox = box; clearTimeout(rt); rt = setTimeout(build, 120);
+                    };
+                    if (window.ResizeObserver) new ResizeObserver(rebuild).observe(el);
+                    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { lastBox = ''; rebuild(); });
+                    window.addEventListener('load', function () { setTimeout(build, 60); });
                 });
             }
             if (document.fonts) document.querySelectorAll('[data-particles]').forEach(particles);
