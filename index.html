@@ -800,11 +800,13 @@
                 line-height: 0.76;
                 letter-spacing: -0.065em;
                 text-align: left;
-                white-space: normal;
+                white-space: nowrap;
             }
             .hero { gap: 22px; }
             /* Playing with the dots on the name does not scroll the page */
-            .giant.particles { pointer-events: auto; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+            .giant.particles { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+            .giant .w { display: inline-block; }
+            .giant.particles .w { pointer-events: auto; touch-action: none; }
 
             /* Featured work: swipeable cards instead of full-screen panels */
             .panels {
