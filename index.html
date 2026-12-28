@@ -321,8 +321,18 @@
             transform-origin: 50% 0;
             transform: scale(calc(1 - 0.08 * var(--p)));
             border-radius: calc(48px * var(--p));
-            background: color-mix(in srgb, var(--surface) calc(var(--p) * 100%), var(--bg));
-            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) calc(var(--p) * 100%), transparent);
+            will-change: transform;
+        }
+        .hero-stage::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border-radius: inherit;
+            background: var(--surface);
+            box-shadow: inset 0 0 0 1px var(--line);
+            opacity: var(--p);
+            pointer-events: none;
         }
         .hero {
             min-height: 100vh;
@@ -360,6 +370,7 @@
             text-align: center;
         }
         .giant .o { color: var(--accent); }
+        .bl { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
         .hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
@@ -1356,15 +1367,24 @@
             var contact = document.getElementById('contact');
             var warpItems = Array.prototype.slice.call(document.querySelectorAll('[data-warp] > *'));
             var marquee = document.querySelector('.big-marquee');
-            var lastY = window.scrollY, vel = 0, litCount = -1, warping = false;
+            var lastY = window.scrollY, vel = 0, litCount = -1, warping = false, heroP = 0, heroSet = -1;
 
             function loop() {
                 var y = window.scrollY, vh = window.innerHeight;
                 vel += (clamp(y - lastY, -80, 80) - vel) * 0.18;
                 lastY = y;
 
-                // Shrinking hero
-                if (stage) stage.style.setProperty('--p', clamp(y / (stage.offsetHeight * 0.65), 0, 1).toFixed(3));
+                // Shrinking hero: eased, and it glides after the finger instead of jumping
+                if (stage) {
+                    var tp = clamp(y / (stage.offsetHeight * 0.9), 0, 1);
+                    tp = tp * tp * (3 - 2 * tp);
+                    heroP += (tp - heroP) * 0.16;
+                    if (Math.abs(tp - heroP) < 0.0008) heroP = tp;
+                    if (Math.abs(heroP - heroSet) > 0.0004 || (heroP === tp && heroSet !== tp)) {
+                        heroSet = heroP;
+                        stage.style.setProperty('--p', heroP.toFixed(4));
+                    }
+                }
 
                 // About: light words up as the paragraph scrolls through
                 if (st) {
@@ -1464,8 +1484,16 @@
                         o.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
                         if ('letterSpacing' in o) o.letterSpacing = '0px';
                         fs = Math.max(fs, parseFloat(cs.fontSize));
-                        var asc = o.measureText('Hg').fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.8;
                         var r = sp.getBoundingClientRect();
+                        // Read where the browser really puts the baseline, with a tiny probe
+                        var probe = sp.querySelector('.bl');
+                        if (!probe) {
+                            probe = document.createElement('i');
+                            probe.className = 'bl';
+                            probe.setAttribute('aria-hidden', 'true');
+                            sp.appendChild(probe);
+                        }
+                        var asc = (probe.getBoundingClientRect().top - r.top) / scale;
                         // Some browsers (Safari, in-app browsers) draw canvas text wider than the page
                         // does, e.g. without optical sizing. Squeeze each letter into its real slot.
                         var ls = parseFloat(cs.letterSpacing) || 0;
